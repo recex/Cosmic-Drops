@@ -1,6 +1,7 @@
 package com.recex.cosmicdrops;
 
 import com.mojang.logging.LogUtils;
+import com.recex.cosmicdrops.entity.ModEntities;
 import com.recex.cosmicdrops.item.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -18,6 +19,7 @@ public class CosmicDrops {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ModItems.register(modEventBus);
+        ModEntities.register(modEventBus);
         modEventBus.addListener(this::addCreative);
 
         LOGGER.info("Cosmic Drops carregado!");
