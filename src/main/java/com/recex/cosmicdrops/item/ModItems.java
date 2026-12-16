@@ -23,6 +23,9 @@ public class ModItems {
     public static final RegistryObject<Item> STAR_PICKAXE = ITEMS.register("star_pickaxe",
             () -> new PickaxeItem(ModTiers.STAR, 1, -2.8F, new Item.Properties().rarity(Rarity.RARE)));
 
+    public static final RegistryObject<Item> COSMIC_ASTROLABE = ITEMS.register("cosmic_astrolabe",
+            () -> new CosmicAstrolabeItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

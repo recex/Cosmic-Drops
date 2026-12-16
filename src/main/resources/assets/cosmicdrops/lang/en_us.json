@@ -4,5 +4,7 @@
   "message.cosmicdrops.star_fall": "A shooting star crossed the sky!",
   "block.cosmicdrops.star_block": "Star Block",
   "item.cosmicdrops.star_sword": "Star Sword",
-  "item.cosmicdrops.star_pickaxe": "Star Pickaxe"
+  "item.cosmicdrops.star_pickaxe": "Star Pickaxe",
+  "item.cosmicdrops.cosmic_astrolabe": "Cosmic Astrolabe",
+  "message.cosmicdrops.astrolabe_used": "The Cosmic Astrolabe hums..."
 }
