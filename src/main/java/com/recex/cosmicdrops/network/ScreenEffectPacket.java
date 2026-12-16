@@ -10,6 +10,8 @@ import net.minecraftforge.network.NetworkEvent;
 public class ScreenEffectPacket {
 
     public static final int FLASH = 0;
+    public static final int SHAKE = 1;
+    public static final int ZOOM = 2;
 
     private final int type;
     private final float intensity;

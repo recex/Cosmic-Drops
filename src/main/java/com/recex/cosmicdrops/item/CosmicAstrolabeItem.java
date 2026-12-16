@@ -47,6 +47,8 @@ public class CosmicAstrolabeItem extends Item {
             BlockPos pos = ((BlockHitResult) hit).getBlockPos();
             player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
             if (player instanceof ServerPlayer sp) { ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> sp), new ScreenEffectPacket(ScreenEffectPacket.FLASH, 0.8F, 30)); }
+            if (player instanceof ServerPlayer sp2) { ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> sp2), new ScreenEffectPacket(ScreenEffectPacket.SHAKE, 2.0F, 40)); }
+            if (player instanceof ServerPlayer sp3) { ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> sp3), new ScreenEffectPacket(ScreenEffectPacket.ZOOM, 0.25F, 30)); }
 
             for (int i = 0; i < 30; i++) {
                 serverLevel.sendParticles(ParticleTypes.END_ROD,
