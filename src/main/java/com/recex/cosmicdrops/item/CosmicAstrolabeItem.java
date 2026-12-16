@@ -3,6 +3,10 @@ package com.recex.cosmicdrops.item;
 import com.recex.cosmicdrops.entity.FallingStarEntity;
 import com.recex.cosmicdrops.entity.ModEntities;
 import net.minecraft.core.BlockPos;
+import com.recex.cosmicdrops.network.ModNetwork;
+import com.recex.cosmicdrops.network.ScreenEffectPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.PacketDistributor;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -42,6 +46,7 @@ public class CosmicAstrolabeItem extends Item {
         if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
             BlockPos pos = ((BlockHitResult) hit).getBlockPos();
             player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
+            if (player instanceof ServerPlayer sp) { ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> sp), new ScreenEffectPacket(ScreenEffectPacket.FLASH, 0.8F, 30)); }
 
             for (int i = 0; i < 30; i++) {
                 serverLevel.sendParticles(ParticleTypes.END_ROD,
