@@ -3,6 +3,7 @@ package com.recex.cosmicdrops.event;
 import com.recex.cosmicdrops.CosmicDrops;
 import com.recex.cosmicdrops.entity.FallingStarEntity;
 import com.recex.cosmicdrops.entity.ModEntities;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
@@ -37,6 +38,7 @@ public class StarSpawner {
                     -0.6,
                     (level.random.nextDouble() - 0.5) * 0.8);
             level.addFreshEntity(star);
+            player.displayClientMessage(Component.translatable("message.cosmicdrops.star_fall"), true);
         }
     }
 }

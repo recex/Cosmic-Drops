@@ -1,4 +1,5 @@
 {
   "item.cosmicdrops.star_fragment": "Fragmento de Estrela",
-  "entity.cosmicdrops.falling_star": "Estrela Cadente"
+  "entity.cosmicdrops.falling_star": "Estrela Cadente",
+  "message.cosmicdrops.star_fall": "Uma estrela cadente cruzou o céu!"
 }
