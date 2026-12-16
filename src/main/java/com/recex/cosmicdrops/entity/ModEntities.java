@@ -20,6 +20,15 @@ public class ModEntities {
                             .updateInterval(1)
                             .build("falling_star"));
 
+    public static final RegistryObject<EntityType<LightColumnEntity>> LIGHT_COLUMN =
+            ENTITIES.register("light_column", () ->
+                    EntityType.Builder.<LightColumnEntity>of(LightColumnEntity::new, MobCategory.MISC)
+                            .sized(0.5F, 0.5F)
+                            .clientTrackingRange(16)
+                            .updateInterval(20)
+                            .fireImmune()
+                            .build("light_column"));
+
     public static void register(IEventBus eventBus) {
         ENTITIES.register(eventBus);
     }

@@ -1,15 +1,14 @@
 package com.recex.cosmicdrops.item;
 
 import com.recex.cosmicdrops.entity.FallingStarEntity;
+import com.recex.cosmicdrops.entity.LightColumnEntity;
 import com.recex.cosmicdrops.entity.ModEntities;
-import net.minecraft.core.BlockPos;
 import com.recex.cosmicdrops.network.ModNetwork;
 import com.recex.cosmicdrops.network.ScreenEffectPacket;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -19,6 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.PacketDistributor;
 
 public class CosmicAstrolabeItem extends Item {
 
@@ -46,14 +46,17 @@ public class CosmicAstrolabeItem extends Item {
         if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
             BlockPos pos = ((BlockHitResult) hit).getBlockPos();
             player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
-            if (player instanceof ServerPlayer sp) { ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> sp), new ScreenEffectPacket(ScreenEffectPacket.FLASH, 0.8F, 30)); }
-            if (player instanceof ServerPlayer sp2) { ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> sp2), new ScreenEffectPacket(ScreenEffectPacket.SHAKE, 2.0F, 40)); }
-            if (player instanceof ServerPlayer sp3) { ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> sp3), new ScreenEffectPacket(ScreenEffectPacket.ZOOM, 0.25F, 30)); }
 
-            for (int i = 0; i < 30; i++) {
-                serverLevel.sendParticles(ParticleTypes.END_ROD,
-                        pos.getX() + 0.5, pos.getY() + 1 + i * 2.0, pos.getZ() + 0.5,
-                        1, 0.0, 0.0, 0.0, 0.0);
+            if (player instanceof ServerPlayer sp) {
+                sendEffect(sp, ScreenEffectPacket.FLASH, 0.8F, 30);
+                sendEffect(sp, ScreenEffectPacket.SHAKE, 2.0F, 40);
+                sendEffect(sp, ScreenEffectPacket.ZOOM, 0.25F, 30);
+            }
+
+            LightColumnEntity column = ModEntities.LIGHT_COLUMN.get().create(serverLevel);
+            if (column != null) {
+                column.setPos(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5);
+                serverLevel.addFreshEntity(column);
             }
 
             summonCometRain(serverLevel, Vec3.atCenterOf(pos));
@@ -63,6 +66,11 @@ public class CosmicAstrolabeItem extends Item {
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+
+    private void sendEffect(ServerPlayer player, int type, float intensity, int duration) {
+        ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
+                new ScreenEffectPacket(type, intensity, duration));
     }
 
     private void summonCometRain(ServerLevel level, Vec3 target) {

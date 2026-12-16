@@ -15,5 +15,6 @@ public class ClientEvents {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.FALLING_STAR.get(),
                 context -> new ThrownItemRenderer<>(context, 3.0F, true));
+        event.registerEntityRenderer(ModEntities.LIGHT_COLUMN.get(), LightColumnRenderer::new);
     }
 }
