@@ -1,5 +1,6 @@
 {
   "item.cosmicdrops.star_fragment": "Star Fragment",
   "entity.cosmicdrops.falling_star": "Falling Star",
-  "message.cosmicdrops.star_fall": "A shooting star crossed the sky!"
+  "message.cosmicdrops.star_fall": "A shooting star crossed the sky!",
+  "block.cosmicdrops.star_block": "Star Block"
 }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": { "item": "cosmicdrops:star_fragment" }
+  },
+  "result": { "item": "cosmicdrops:star_block" }
+}

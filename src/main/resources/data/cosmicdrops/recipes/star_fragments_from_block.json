@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "cosmicdrops:star_block" }
+  ],
+  "result": { "item": "cosmicdrops:star_fragment", "count": 9 }
+}

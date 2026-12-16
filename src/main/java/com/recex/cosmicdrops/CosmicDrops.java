@@ -1,6 +1,7 @@
 package com.recex.cosmicdrops;
 
 import com.mojang.logging.LogUtils;
+import com.recex.cosmicdrops.block.ModBlocks;
 import com.recex.cosmicdrops.entity.ModEntities;
 import com.recex.cosmicdrops.item.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -18,6 +19,7 @@ public class CosmicDrops {
     public CosmicDrops() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
+        ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         ModEntities.register(modEventBus);
         modEventBus.addListener(this::addCreative);
@@ -26,6 +28,9 @@ public class CosmicDrops {
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(ModBlocks.STAR_BLOCK_ITEM);
+        }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.STAR_FRAGMENT);
         }
