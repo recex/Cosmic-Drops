@@ -6,5 +6,7 @@
   "item.cosmicdrops.star_sword": "Espada de Estrela",
   "item.cosmicdrops.star_pickaxe": "Picareta de Estrela",
   "item.cosmicdrops.cosmic_astrolabe": "Astrolábio Cósmico",
-  "message.cosmicdrops.astrolabe_used": "O Astrolábio Cósmico vibra..."
+  "message.cosmicdrops.astrolabe_used": "O Astrolábio Cósmico vibra...",
+  "message.cosmicdrops.astrolabe_target": "Alvo marcado em %s, %s, %s",
+  "message.cosmicdrops.astrolabe_miss": "Nenhum alvo ao alcance"
 }
