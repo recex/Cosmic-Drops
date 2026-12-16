@@ -3,5 +3,6 @@
   "entity.cosmicdrops.falling_star": "Estrela Cadente",
   "message.cosmicdrops.star_fall": "Uma estrela cadente cruzou o céu!",
   "block.cosmicdrops.star_block": "Bloco de Estrela",
-  "item.cosmicdrops.star_sword": "Espada de Estrela"
+  "item.cosmicdrops.star_sword": "Espada de Estrela",
+  "item.cosmicdrops.star_pickaxe": "Picareta de Estrela"
 }

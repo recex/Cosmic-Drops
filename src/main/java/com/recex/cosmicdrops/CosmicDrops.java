@@ -31,6 +31,9 @@ public class CosmicDrops {
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModItems.STAR_PICKAXE);
+        }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(ModItems.STAR_SWORD);
         }
