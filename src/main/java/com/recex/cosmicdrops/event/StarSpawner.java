@@ -7,6 +7,8 @@ import com.recex.cosmicdrops.entity.ModEntities;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -40,6 +42,7 @@ public class StarSpawner {
                     (level.random.nextDouble() - 0.5) * 0.8);
             level.addFreshEntity(star);
             player.displayClientMessage(Component.translatable("message.cosmicdrops.star_fall"), true);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.AMBIENT, 1.0F, 1.5F);
         }
     }
 }
