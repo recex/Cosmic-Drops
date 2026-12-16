@@ -1,6 +1,7 @@
 package com.recex.cosmicdrops.event;
 
 import com.recex.cosmicdrops.CosmicDrops;
+import com.recex.cosmicdrops.Config;
 import com.recex.cosmicdrops.entity.FallingStarEntity;
 import com.recex.cosmicdrops.entity.ModEntities;
 import net.minecraft.network.chat.Component;
@@ -25,7 +26,7 @@ public class StarSpawner {
         if (level.getGameTime() % 100 != 0) return;
 
         for (ServerPlayer player : level.players()) {
-            if (level.random.nextFloat() > 0.2F) continue;
+            if (level.random.nextFloat() > Config.STAR_CHANCE.get()) continue;
 
             double x = player.getX() + (level.random.nextDouble() - 0.5) * 96;
             double z = player.getZ() + (level.random.nextDouble() - 0.5) * 96;
